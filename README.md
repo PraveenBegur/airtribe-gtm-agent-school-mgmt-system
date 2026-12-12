@@ -55,6 +55,13 @@ curl "http://localhost:8000/leads?priority=HIGH"
 pytest tests/
 ```
 
+## Deploy on Railway
+
+1. Add a PostgreSQL service to the same Railway environment as the application.
+2. In the application's **Variables** tab, set `DATABASE_URL` to the PostgreSQL service reference, for example `${{Postgres.DATABASE_URL}}`. Use your database service's actual name.
+3. Set `OPENAI_API_KEY` in the application service to a valid key for the discovery, enrichment, and qualification workflow.
+4. Deploy from `main`. Startup applies the database migrations before starting Uvicorn on Railway's `PORT`. Railway checks `/health`.
+
 ## API endpoints
 
 | Method | Path | Description |

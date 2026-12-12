@@ -10,7 +10,6 @@ from app.core.database import Base
 import app.models.db  # ensure all models are registered
 
 config = context.config
-config.set_main_option("sqlalchemy.url", settings.database_url)
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
@@ -31,8 +30,10 @@ def do_run_migrations(connection):
 
 
 async def run_async_migrations() -> None:
+    engine_config = config.get_section(config.config_ini_section, {})
+    engine_config["sqlalchemy.url"] = settings.database_url
     connectable = async_engine_from_config(
-        config.get_section(config.config_ini_section, {}),
+        engine_config,
         prefix="sqlalchemy.",
     )
     async with connectable.connect() as connection:
