@@ -24,7 +24,6 @@ cp .env.example .env
 
 ## 5. Run database migrations
 ```bash
-alembic revision --autogenerate -m "initial schema"
 alembic upgrade head
 ```
 

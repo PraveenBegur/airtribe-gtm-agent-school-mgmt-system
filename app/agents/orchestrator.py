@@ -14,7 +14,6 @@ from datetime import datetime
 from typing import Annotated, Literal
 
 from langchain_openai import ChatOpenAI
-from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 from langgraph.graph import END, START, StateGraph
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -243,11 +242,8 @@ async def run_gtm_pipeline(
 
     final_state = initial_state
     try:
-        async for step_state in graph.astream(initial_state):
-            # astream yields node-level partial states; track the last one
-            for node_name, node_output in step_state.items():
-                if node_output:
-                    final_state = node_output
+        async for state_values in graph.astream(initial_state, stream_mode="values"):
+            final_state = GTMState(**state_values)
 
         await _finish_run(run_id, AgentRunStatus.COMPLETED, final_state)
     except Exception as exc:

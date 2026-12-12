@@ -2,9 +2,8 @@
 Minimal smoke test — exercises the qualification scoring logic in isolation
 (no database or LLM calls needed).
 """
-import pytest
 from app.agents.qualification import (
-    ICP, _score_size, _score_school_type, _to_priority
+    _score_size, _score_school_type, _to_priority
 )
 from app.models.db import School, SchoolType, BoardType, LeadPriority
 
@@ -19,10 +18,7 @@ def _make_school(**kwargs) -> School:
         school_type=SchoolType.PRIVATE,
     )
     defaults.update(kwargs)
-    s = School.__new__(School)
-    for k, v in defaults.items():
-        setattr(s, k, v)
-    return s
+    return School(**defaults)
 
 
 def test_size_score_ideal():
