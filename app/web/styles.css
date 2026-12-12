@@ -1,0 +1,73 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #172c2a;
+  background: #f6f4ec;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+.site-header {
+  padding: 1.4rem clamp(1.25rem, 6vw, 6rem);
+  border-bottom: 1px solid #dadfd4;
+  font-weight: 750;
+}
+.site-header a { color: inherit; text-decoration: none; }
+.hero {
+  padding: clamp(4rem, 14vh, 10rem) clamp(1.25rem, 9vw, 9rem);
+  background: radial-gradient(ellipse at top right, #e1ead8, transparent 70%);
+}
+h1 {
+  max-width: 14ch;
+  margin: 0;
+  font: 500 clamp(3.2rem, 8vw, 7rem)/0.98 Georgia, serif;
+  letter-spacing: -0.055em;
+}
+.hero p { max-width: 34rem; font-size: 1.125rem; line-height: 1.6; margin: 1.6rem 0; }
+button {
+  border: 0;
+  border-radius: 0.55rem;
+  padding: 0.85rem 1.2rem;
+  background: #20574a;
+  color: white;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+button:hover { background: #163f35; }
+button:disabled { opacity: 0.65; cursor: wait; }
+:focus-visible { outline: 3px solid #427f6c; outline-offset: 3px; }
+dialog {
+  width: min(34rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid #d2ddd5;
+  border-radius: 1rem;
+  background: #fffefa;
+  color: inherit;
+}
+dialog::backdrop { background: rgb(15 33 28 / 65%); }
+.dialog-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+h2 { margin: 0; font: 500 2rem Georgia, serif; }
+.close { background: transparent; color: inherit; padding: 0.35rem 0.7rem; font-size: 1.4rem; }
+.close:hover { background: #e1ead8; }
+form { display: grid; gap: 1rem; margin-top: 1.25rem; }
+label { display: grid; gap: 0.4rem; font-size: 0.95rem; font-weight: 650; }
+.name-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+input, textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #aebeb4;
+  border-radius: 0.45rem;
+  padding: 0.65rem;
+  color: inherit;
+  background: white;
+  font: inherit;
+  font-weight: 400;
+}
+textarea { resize: vertical; }
+#requirements-count { margin-top: -0.7rem; justify-self: end; color: #475a53; }
+#form-error { margin: 0; color: #9a2323; }
+#form-error:empty, #receipt:empty { display: none; }
+form > button { justify-self: start; }
+@media (max-width: 420px) { .name-fields { grid-template-columns: 1fr; } }

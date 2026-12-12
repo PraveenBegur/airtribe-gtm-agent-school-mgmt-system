@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>School GTM</title>
+  <link rel="stylesheet" href="/web/styles.css">
+  <script defer src="/web/enquiry.js"></script>
+</head>
+<body>
+  <header class="site-header"><a href="/">School GTM</a></header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Find the right schools to reach.</h1>
+      <p>Discover schools, qualify leads, and plan outreach with the School GTM Agent.</p>
+      <button type="button" id="open-enquiry">Enquire</button>
+      <p id="receipt" role="status"></p>
+    </section>
+  </main>
+  <dialog id="enquiry-dialog" aria-labelledby="enquiry-title">
+    <div class="dialog-heading">
+      <h2 id="enquiry-title">Send an enquiry</h2>
+      <button class="close" type="button" id="close-enquiry" aria-label="Close enquiry">×</button>
+    </div>
+    <form id="enquiry-form">
+      <div class="name-fields">
+        <label>First name
+          <input name="first_name" autocomplete="given-name" maxlength="100" required autofocus>
+        </label>
+        <label>Last name
+          <input name="last_name" autocomplete="family-name" maxlength="100" required>
+        </label>
+      </div>
+      <label>Email
+        <input type="email" name="email" autocomplete="email" maxlength="254" required>
+      </label>
+      <label>Phone number
+        <input type="tel" name="phone" autocomplete="tel" maxlength="32" required>
+      </label>
+      <label>Requirements
+        <textarea name="requirements" rows="3" aria-describedby="requirements-count" required></textarea>
+      </label>
+      <small id="requirements-count">0 / 50 characters</small>
+      <p id="form-error" role="alert"></p>
+      <button type="submit">Send enquiry</button>
+    </form>
+  </dialog>
+</body>
+</html>

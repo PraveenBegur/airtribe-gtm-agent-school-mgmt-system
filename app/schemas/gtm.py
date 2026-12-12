@@ -1,6 +1,16 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field
 from datetime import datetime
 from typing import Any
+
+
+class EnquiryRequest(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    first_name: str = Field(min_length=1, max_length=100)
+    last_name: str = Field(min_length=1, max_length=100)
+    email: str = Field(max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    phone: str = Field(max_length=32, pattern=r"^\+?[0-9(). -]*[0-9][0-9(). -]*$")
+    requirements: str = Field(min_length=1, max_length=50)
 
 
 class RunRequest(BaseModel):

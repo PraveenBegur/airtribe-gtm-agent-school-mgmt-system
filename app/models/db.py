@@ -340,3 +340,15 @@ class AgentRun(Base):
     leads_qualified: Mapped[int] = mapped_column(Integer, default=0)
     started_at: Mapped[datetime] = mapped_column(DateTime, default=_now)
     finished_at: Mapped[datetime | None] = mapped_column(DateTime)
+
+
+class Enquiry(Base):
+    __tablename__ = "enquiries"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_uuid)
+    first_name: Mapped[str] = mapped_column(String(100))
+    last_name: Mapped[str] = mapped_column(String(100))
+    email: Mapped[str] = mapped_column(String(254))
+    phone: Mapped[str] = mapped_column(String(32))
+    requirements: Mapped[str] = mapped_column(String(50))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=_now)

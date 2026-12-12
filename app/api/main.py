@@ -1,23 +1,41 @@
 import asyncio
 import logging
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Depends
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agents.orchestrator import run_gtm_pipeline
 from app.core.database import get_db
 from app.models.db import (
-    AgentRun, Approval, ApprovalStatus, Lead, LeadPriority,
+    AgentRun, Approval, ApprovalStatus, Enquiry, Lead, LeadPriority,
     LeadScore, Meeting, OutreachMessage, OutreachStatus, School, SchoolContact,
 )
 from app.schemas.gtm import (
-    ApprovalAction, LeadDetail, LeadListItem, RunRequest, RunResponse, StatsResponse,
+    ApprovalAction, EnquiryRequest, LeadDetail, LeadListItem, RunRequest, RunResponse, StatsResponse,
 )
 
 logger = logging.getLogger(__name__)
 
 app = FastAPI(title="School GTM Agent API", version="0.1.0")
+
+web_directory = Path(__file__).resolve().parents[1] / "web"
+app.mount("/web", StaticFiles(directory=web_directory), name="web")
+
+
+@app.get("/", include_in_schema=False)
+async def home():
+    return FileResponse(web_directory / "index.html")
+
+
+@app.post("/enquiries", status_code=201)
+async def create_enquiry(req: EnquiryRequest, db: AsyncSession = Depends(get_db)):
+    db.add(Enquiry(**req.model_dump()))
+    await db.commit()
+    return {"status": "received"}
 
 
 # ---------------------------------------------------------------------------
